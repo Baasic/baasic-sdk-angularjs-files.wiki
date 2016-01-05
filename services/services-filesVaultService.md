@@ -1,0 +1,127 @@
+# baasicFilesService
+
+Baasic Files Service provides Baasic route templates which can be expanded to Baasic REST URIs. Various services can use Baasic Files Route Service to obtain a needed routes while other routes will be obtained through HAL. By convention, all route services use the same function names as their corresponding services.
+
+
+
+* * *
+
+### baasicFilesService.create() 
+
+Returns a promise that is resolved once the create file action has been performed; this action creates a new file resource.
+
+
+**Example**:
+```js
+baasicFilesService.create({
+  ownerUserId: '<owner-user-id>',
+  description: '<description>',
+  path: '<path>' 
+})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of file resources matching the given criteria.
+
+
+**Example**:
+```js
+baasicFilesService.find({
+  pageNumber : 1,
+  pageSize : 10,
+  orderBy : '<field>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
+})
+.success(function (collection) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});    
+```
+
+
+### baasicFilesService.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the file resource.
+
+
+**Example**:
+```js
+baasicFilesService.get('<id>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.remove() 
+
+Returns a promise that is resolved once the remove action has been performed. This action will remove a file resource from the system if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicFilesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(fileEntry);
+var uri = params['model'].links('delete').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a resource previously fetched using get action.				 
+baasicFilesRouteService.remove(fileEntry)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicFilesService.update() 
+
+Returns a promise that is resolved once the update file action has been performed; this action updates a file resource. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicFilesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(fileEntry);
+var uri = params['model'].links('put').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a resource previously fetched using get action.
+fileEntry.description = '<description>';
+baasicFilesService.update(fileEntry)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+
+* * *
+
+**Notes:**
+ - Refer to the [REST API documentation](https://github.com/Baasic/baasic-rest-api/wiki) for detailed information about available Baasic REST API end-points.
+ - All end-point objects are transformed by the associated route service.
+
+*(c) 2015 Mono*
+
+**Author:** Mono
+
+**License:** MIT 
+
