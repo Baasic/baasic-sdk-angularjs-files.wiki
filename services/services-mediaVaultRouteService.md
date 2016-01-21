@@ -39,6 +39,39 @@ baasicMediaVaultRouteService.get.expand({});
 ```
 
 
+### baasicMediaVaultRouteService.streams.get() 
+
+Parses get route; this route should be expanded with the path of the desired file stream.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.streams.get.expand({path: '<path>'});               
+```
+
+
+### baasicMediaVaultRouteService.streams.create() 
+
+Parses create route; this route should be expanded with the path which indicates where the stream will be saved.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.streams.create.expand({path: '<path>'});               
+```
+
+
+### baasicMediaVaultRouteService.streams.update() 
+
+Parses create route; this route should be expanded with the path which indicates which stream should be updated.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.streams.update.expand({path: '<path>'});               
+```
+
+
 
 * * *
 

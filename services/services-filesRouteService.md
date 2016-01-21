@@ -39,6 +39,39 @@ baasicFilesRouteService.get.expand({});
 ```
 
 
+### baasicFilesRouteService.streams.get() 
+
+Parses get route; this route should be expanded with the path of the desired file stream.
+
+
+**Example**:
+```js
+baasicFilesRouteService.streams.get.expand({path: '<path>'});               
+```
+
+
+### baasicFilesRouteService.streams.create() 
+
+Parses create route; this route should be expanded with the path which indicates where the stream will be saved.
+
+
+**Example**:
+```js
+baasicFilesRouteService.streams.create.expand({path: '<path>'});               
+```
+
+
+### baasicFilesRouteService.streams.update() 
+
+Parses create route; this route should be expanded with the path which indicates which stream should be updated.
+
+
+**Example**:
+```js
+baasicFilesRouteService.streams.update.expand({path: '<path>'});               
+```
+
+
 
 * * *
 

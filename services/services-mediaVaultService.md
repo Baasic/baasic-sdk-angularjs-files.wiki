@@ -111,6 +111,57 @@ baasicMediaVaultService.update(mediaVaultEntry)
 ```
 
 
+### baasicMediaVaultService.streams.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource.
+
+
+**Example**:
+```js
+baasicFilesService.stream.get('<path>')
+.success(function (data) {
+    // perform success action here
+})
+.error(function (response, status, headers, config) {
+    // perform error handling here
+});
+```
+
+
+### baasicMediaVaultService.streams.update() 
+
+Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one.
+
+
+**Example**:
+```js
+baasicFilesService.streams.update('<path>', <file-stream>)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicMediaVaultService.streams.create() 
+
+Returns a promise that is resolved once the create file stream action has been performed; this action will upload the specified file stream.
+
+
+**Example**:
+```js
+baasicFilesService.streams.update('<path>', <file-stream>)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
 
 * * *
 
