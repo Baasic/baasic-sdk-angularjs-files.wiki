@@ -6,7 +6,8 @@
 * services
 
  * [filesRouteService](services-filesRouteService)
- * [filesVaultService](services-filesVaultService)
+ * [filesService](services-filesService)
  * [mediaVaultRouteService](services-mediaVaultRouteService)
  * [mediaVaultService](services-mediaVaultService)
+ * [filesVaultService](services-filesVaultService)
 
