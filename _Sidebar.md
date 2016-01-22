@@ -9,5 +9,4 @@
  * [filesService](services-filesService)
  * [mediaVaultRouteService](services-mediaVaultRouteService)
  * [mediaVaultService](services-mediaVaultService)
- * [filesVaultService](services-filesVaultService)
 
