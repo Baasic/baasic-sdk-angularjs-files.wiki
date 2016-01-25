@@ -6,26 +6,6 @@ Baasic Media Vault Service provides Baasic route templates which can be expanded
 
 * * *
 
-### baasicMediaVaultService.create() 
-
-Returns a promise that is resolved once the create media vault action has been performed; this action creates a new media vault resource.
-
-
-**Example**:
-```js
-baasicMediaVaultService.create({
-  ownerUserId: '<owner-user-id>',
-  description: '<description>'   
-})
-.success(function (data) {
-  // perform success action here
-})
-.error(function (response, status, headers, config) {
-  // perform error handling here
-});
-```
-
-
 ### baasicMediaVaultService.find() 
 
 Returns a promise that is resolved once the find action has been performed. Success response returns a list of media vault resources matching the given criteria.

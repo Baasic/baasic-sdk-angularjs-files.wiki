@@ -6,17 +6,6 @@ Baasic Files Route Service provides Baasic route templates which can be expanded
 
 * * *
 
-### baasicFilesRouteService.create() 
-
-Parses create route; this URI template does not expose any additional options.
-
-
-**Example**:
-```js
-baasicFilesRouteService.create.expand({});              
-```
-
-
 ### baasicFilesRouteService.find() 
 
 Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing files properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain files subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the files property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
@@ -41,12 +30,12 @@ baasicFilesRouteService.get.expand({});
 
 ### baasicFilesRouteService.streams.get() 
 
-Parses get route; this route should be expanded with the path of the desired file stream.
+Parses get route; this route should be expanded with the id or path of the desired file stream.
 
 
 **Example**:
 ```js
-baasicFilesRouteService.streams.get.expand({path: '<path>'});               
+baasicFilesRouteService.streams.get.expand({id: '<path>'});               
 ```
 
 
@@ -63,12 +52,12 @@ baasicFilesRouteService.streams.create.expand({path: '<path>'});
 
 ### baasicFilesRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the path which indicates which stream should be updated.
+Parses create route; this route should be expanded with the id or path of the previously saved resource.
 
 
 **Example**:
 ```js
-baasicFilesRouteService.streams.update.expand({path: '<path>'});               
+baasicFilesRouteService.streams.update.expand({id: '<path>'});               
 ```
 
 

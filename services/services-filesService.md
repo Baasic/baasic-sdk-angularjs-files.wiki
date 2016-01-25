@@ -6,27 +6,6 @@ Baasic Files Service provides Baasic route templates which can be expanded to Ba
 
 * * *
 
-### baasicFilesService.create() 
-
-Returns a promise that is resolved once the create file action has been performed; this action creates a new file resource.
-
-
-**Example**:
-```js
-baasicFilesService.create({
-  ownerUserId: '<owner-user-id>',
-  description: '<description>',
-  path: '<path>' 
-})
-.success(function (data) {
-  // perform success action here
-})
-.error(function (response, status, headers, config) {
-  // perform error handling here
-});
-```
-
-
 ### baasicFilesService.find() 
 
 Returns a promise that is resolved once the find action has been performed. Success response returns a list of file resources matching the given criteria.
