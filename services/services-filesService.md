@@ -142,6 +142,23 @@ baasicFilesService.streams.update('<path>', <file-stream>)
 ```
 
 
+### baasicFilesService.batch.remove() 
+
+Returns a promise that is resolved once the remove action has been performed. This action will remove file stream resources from the system if successfully completed.
+
+
+**Example**:
+```js
+baasicFilesService.batch.remove(<fileStreamIds>)
+  .success(function (data) {
+    // perform success action here
+  })
+  .error(function (response, status, headers, config) {
+    // perform error handling here
+  });		
+```
+
+
 
 * * *
 

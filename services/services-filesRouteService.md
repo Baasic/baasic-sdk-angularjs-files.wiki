@@ -61,6 +61,17 @@ baasicFilesRouteService.streams.update.expand({id: '<path>'});
 ```
 
 
+### baasicFilesRouteService.batch.remove() 
+
+Parses remove route; this must be expanded with a list of file identifiers which need to be removed.
+
+
+**Example**:
+```js
+baasicFilesRouteService.batch.remove.expand({ids: <ids>);              
+```
+
+
 
 * * *
 

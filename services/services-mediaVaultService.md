@@ -98,7 +98,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-baasicFilesService.stream.get('<path>')
+baasicMediaVaultService.stream.get('<path>')
 .success(function (data) {
     // perform success action here
 })
@@ -115,7 +115,7 @@ Returns a promise that is resolved once the update file stream action has been p
 
 **Example**:
 ```js
-baasicFilesService.streams.update('<path>', <file-stream>)
+baasicMediaVaultService.streams.update('<path>', <file-stream>)
 .success(function (data) {
   // perform success action here
 })
@@ -132,13 +132,30 @@ Returns a promise that is resolved once the create file stream action has been p
 
 **Example**:
 ```js
-baasicFilesService.streams.update('<path>', <file-stream>)
+baasicMediaVaultService.streams.update('<path>', <file-stream>)
 .success(function (data) {
   // perform success action here
 })
 .error(function (response, status, headers, config) {
   // perform error handling here
 });
+```
+
+
+### baasicMediaVaultService.batch.remove() 
+
+Returns a promise that is resolved once the remove action has been performed. This action will remove media vault stream resources from the system if successfully completed.
+
+
+**Example**:
+```js
+baasicMediaVaultService.batch.remove(<mediaVaultIds>)
+  .success(function (data) {
+    // perform success action here
+  })
+  .error(function (response, status, headers, config) {
+    // perform error handling here
+  });		
 ```
 
 

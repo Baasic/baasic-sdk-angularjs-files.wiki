@@ -61,6 +61,17 @@ baasicMediaVaultRouteService.streams.update.expand({id: '<path>'});
 ```
 
 
+### baasicMediaVaultRouteService.batch.remove() 
+
+Parses remove route; this must be expanded with a list of media vault identifiers which need to be removed.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.batch.remove.expand({entryIds: <entryIds>);              
+```
+
+
 
 * * *
 
