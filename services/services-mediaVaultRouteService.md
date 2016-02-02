@@ -63,7 +63,7 @@ baasicMediaVaultRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicMediaVaultRouteService.batch.remove() 
 
-Parses update route; this URI template does not expose any additional options.
+Parses remove route; this URI template does not expose any additional options.
 
 
 **Example**:

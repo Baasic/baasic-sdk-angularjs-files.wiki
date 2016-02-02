@@ -63,7 +63,7 @@ baasicFilesRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicFilesRouteService.batch.remove() 
 
-Parses update route; this URI template does not expose any additional options.
+Parses remove route; this URI template does not expose any additional options.
 
 
 **Example**:
