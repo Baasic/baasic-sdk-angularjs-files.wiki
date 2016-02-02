@@ -63,12 +63,23 @@ baasicFilesRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicFilesRouteService.batch.remove() 
 
-Parses remove route; this must be expanded with a list of file identifiers which need to be removed.
+Parses update route; this URI template does not expose any additional options.
 
 
 **Example**:
 ```js
-baasicFilesRouteService.batch.remove.expand({ids: <ids>);              
+baasicFilesRouteService.batch.remove.expand({});              
+```
+
+
+### baasicFilesRouteService.batch.update() 
+
+Parses update route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicFilesRouteService.batch.update.expand({});              
 ```
 
 

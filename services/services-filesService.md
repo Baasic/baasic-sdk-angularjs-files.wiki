@@ -159,6 +159,23 @@ baasicFilesService.batch.remove(<fileStreamIds>)
 ```
 
 
+### baasicFilesService.batch.update() 
+
+Returns a promise that is resolved once the update action has been performed; this action updates specified file resources.
+
+
+**Example**:
+```js
+baasicFilesService.batch.update(files)
+  .success(function (data) {
+    // perform success action here
+  })
+  .error(function (response, status, headers, config) {
+    // perform error handling here
+  });
+```
+
+
 
 * * *
 

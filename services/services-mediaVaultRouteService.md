@@ -63,12 +63,23 @@ baasicMediaVaultRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicMediaVaultRouteService.batch.remove() 
 
-Parses remove route; this must be expanded with a list of media vault identifiers which need to be removed.
+Parses update route; this URI template does not expose any additional options.
 
 
 **Example**:
 ```js
-baasicMediaVaultRouteService.batch.remove.expand({entryIds: <entryIds>);              
+baasicMediaVaultRouteService.batch.remove.expand({});              
+```
+
+
+### baasicMediaVaultRouteService.batch.update() 
+
+Parses update route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.batch.update.expand({});              
 ```
 
 

@@ -159,6 +159,23 @@ baasicMediaVaultService.batch.remove(<mediaVaultIds>)
 ```
 
 
+### baasicMediaVaultService.batch.update() 
+
+Returns a promise that is resolved once the update action has been performed; this action updates specified media vault resources.
+
+
+**Example**:
+```js
+baasicMediaVaultService.batch.update(files)
+  .success(function (data) {
+    // perform success action here
+  })
+  .error(function (response, status, headers, config) {
+    // perform error handling here
+  });
+```
+
+
 
 * * *
 
