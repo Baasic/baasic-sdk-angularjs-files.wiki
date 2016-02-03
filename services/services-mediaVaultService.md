@@ -108,6 +108,23 @@ baasicMediaVaultService.stream.get('<path>')
 ```
 
 
+### baasicMediaVaultService.streams.getBlob() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource as a blob.
+
+
+**Example**:
+```js
+baasicMediaVaultService.stream.getBlob('<path>')
+.success(function (data) {
+    // perform success action here
+})
+.error(function (response, status, headers, config) {
+    // perform error handling here
+});
+```
+
+
 ### baasicMediaVaultService.streams.update() 
 
 Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one.
