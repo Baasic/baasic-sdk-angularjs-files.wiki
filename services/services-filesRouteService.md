@@ -83,6 +83,62 @@ baasicFilesRouteService.batch.update.expand({});
 ```
 
 
+### baasicFilesRouteService.acl.get() 
+
+Parses get acl route; this URI template should be expanded with the Id of the file entry resource.
+
+
+**Example**:
+```js
+baasicFilesRouteService.acl.get.expand(
+	{id: '<file-entry-id>'}
+);
+```
+
+
+### baasicFilesRouteService.acl.update() 
+
+Parses update acl route; this URI template should be expanded with the Id of the file entry resource.
+
+
+**Example**:
+```js
+baasicFilesRouteService.acl.update.expand(
+	{id: '<file-entry-id>'}
+);
+```
+
+
+### baasicFilesRouteService.acl.deleteByUser() 
+
+Parses deleteByUser acl route which can be expanded with additional options. Supported items are:- `id` - Id of the file entry resource.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified user and file entry resource.- `user` - A value which uniquely identifies user for which ACL policy needs to be removed.
+
+
+**Example**:
+```js
+baasicFilesRouteService.acl.deleteByUser.expand({
+    id: '<file-entry-id>', 
+    accessAction: '<access-action>', 
+    user: '<username>'
+});
+```
+
+
+### baasicFilesRouteService.acl.deleteByRole() 
+
+Parses deleteByUser acl route which can be expanded with additional options. Supported items are:- `id` - Id of the file entry resource.- `accessAction` - Action abbreviation which identifies ACL policy assigned to the specified role and file entry resource.- `role` - A value which uniquely identifies role for which ACL policy needs to be removed.
+
+
+**Example**:
+```js
+baasicFilesRouteService.acl.deleteByRole.expand({
+    id: '<file-entry-id>', 
+    accessAction: '<access-action>', 
+    role: '<role-name>'
+});
+```
+
+
 
 * * *
 

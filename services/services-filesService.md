@@ -193,6 +193,81 @@ baasicFilesService.batch.update(files)
 ```
 
 
+### baasicFilesService.acl.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns a list of ACL policies established for the specified file entry resource.
+
+
+**Example**:
+```js
+baasicFilesService.acl.get({id: '<file-entry-id>'})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.acl.update() 
+
+Returns a promise that is resolved once the update acl action has been performed, this action creates new ACL policy for the specified user profile resource.
+
+
+**Example**:
+```js
+var options = {id : '<file-entry-id>'};
+var aclObj =  {
+ actionId: '<action-id'>,
+ roleId: '<roleId>',
+ userId: '<userId>'
+};
+options[baasicConstants.modelPropertyName] = aclObj;
+baasicFilesService.acl.update(options)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.acl.deleteByUser() 
+
+Returns a promise that is resolved once the removeByUser action has been performed. This action deletes ACL policy assigned to the specified user and user profile resource.
+
+
+**Example**:
+```js
+baasicFilesService.acl.removeByUser('<file-entry-id>', '<access-action>', '<username>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.acl.deleteByRole() 
+
+Returns a promise that is resolved once the removeByRole action has been performed. This action deletes ACL policy assigned to the specified role and user profile resource.
+
+
+**Example**:
+```js
+baasicFilesService.acl.removeByRole('<file-entry-id>', '<access-action>', '<role-name>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
 
 * * *
 

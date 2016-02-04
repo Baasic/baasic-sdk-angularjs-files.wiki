@@ -1,6 +1,6 @@
 *(c) 2015 Mono*
 
-**Version:** 0.1.6
+**Version:** 0.1.7
 
 **Author:** Mono
 
