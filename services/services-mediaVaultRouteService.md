@@ -6,6 +6,21 @@ Baasic Media Vault Route Service provides Baasic route templates which can be ex
 
 * * *
 
+### baasicMediaVaultRouteService.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicFilesRouteService.parse(
+	'<route>/{?embed,fields,options}'
+).expand(
+	{embed: '<embedded-resource>'}
+);
+```
+
+
 ### baasicMediaVaultRouteService.find() 
 
 Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing media vault properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain media vault subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the media vault property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
@@ -19,18 +34,18 @@ baasicMediaVaultRouteService.find.expand({searchQuery: '<search-phrase>'});
 
 ### baasicMediaVaultRouteService.get() 
 
-Parses get route; this route doesn't expose any properties.
+Parses get route; this route should be expanded with the Id of the media vault resource.
 
 
 **Example**:
 ```js
-baasicMediaVaultRouteService.get.expand({});               
+baasicMediaVaultRouteService.get.expand({id: '<id>'});               
 ```
 
 
 ### baasicMediaVaultRouteService.streams.get() 
 
-Parses get route; this route should be expanded with the id or path of the desired file stream.
+Parses get route; this route should be expanded with the id or path of the desired file stream. Additional supported items are:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
 
 
 **Example**:
@@ -52,7 +67,7 @@ baasicMediaVaultRouteService.streams.create.expand({path: '<path>'});
 
 ### baasicMediaVaultRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the id or path of the previously saved resource.
+Parses create route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
 
 
 **Example**:
@@ -63,7 +78,7 @@ baasicMediaVaultRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicMediaVaultRouteService.batch.remove() 
 
-Parses remove route; this URI template does not expose any additional options.
+Parses remove route; this URI template can be exanded with the following items:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
 
 
 **Example**:
@@ -80,6 +95,50 @@ Parses update route; this URI template does not expose any additional options.
 **Example**:
 ```js
 baasicMediaVaultRouteService.batch.update.expand({});              
+```
+
+
+### baasicMediaVaultRouteService.settings.get() 
+
+Parses get route; this route doesn not expose any additional options.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.settings.get.expand({});               
+```
+
+
+### baasicMediaVaultRouteService.settings.update() 
+
+Parses update route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.settings.update.expand({});              
+```
+
+
+### baasicMediaVaultRouteService.processingProviderSettings.find() 
+
+Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing media vault processing provider setting properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain media vault processing provider settings subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the media vault property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.processingProviderSettings.find.expand({searchQuery: '<search-phrase>'});               
+```
+
+
+### baasicMediaVaultRouteService.processingProviderSettings.get() 
+
+Parses get route; this route should be expanded with the Id of the media vault processing provider setting resource.
+
+
+**Example**:
+```js
+baasicMediaVaultRouteService.processingProviderSettings.get.expand({id: '<id>'});               
 ```
 
 

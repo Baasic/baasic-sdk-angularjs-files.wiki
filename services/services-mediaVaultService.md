@@ -48,7 +48,7 @@ baasicMediaVaultService.get('<id>')
 
 ### baasicMediaVaultService.remove() 
 
-Returns a promise that is resolved once the remove action has been performed. This action will remove a media vault resource from the system if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicMediaVaultRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the remove action has been performed. This action will remove a media vault resource from the system if successfully completed. Alternatively if options are specified the operation will remove all derived resource only. By performing delete on the original all derived resources will also be removed as well. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicMediaVaultRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(mediaVaultEntry);
 var uri = params['model'].links('delete').href;
@@ -57,8 +57,16 @@ var uri = params['model'].links('delete').href;
 
 **Example**:
 ```js
-// mediaVaultEntry is a resource previously fetched using get action.				 
+// mediaVaultEntry is a resource previously fetched using get action. The following action will remove the original resource and the derived resources.			 
 baasicMediaVaultService.remove(mediaVaultEntry)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+// mediaVaultEntry is a resource previously fetched using get action. The following action will remove the derived resource only.		 
+baasicMediaVaultService.remove(mediaVaultEntry, {width: <width>, height: <height>})
 .success(function (data) {
   // perform success action here
 })
@@ -93,12 +101,21 @@ baasicMediaVaultService.update(mediaVaultEntry)
 
 ### baasicMediaVaultService.streams.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource.
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource. In order to obtain a derivated item width and height properties must be specified.
 
 
 **Example**:
 ```js
+// Request the original resource
 baasicMediaVaultService.stream.get('<path>')
+.success(function (data) {
+    // perform success action here
+})
+.error(function (response, status, headers, config) {
+    // perform error handling here
+});
+// Request derivated resource stream
+baasicMediaVaultService.stream.get({id: '<path>', width: <width>, height: <height>})
 .success(function (data) {
     // perform success action here
 })
@@ -110,12 +127,21 @@ baasicMediaVaultService.stream.get('<path>')
 
 ### baasicMediaVaultService.streams.getBlob() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource as a blob.
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource as a blob. In order to obtain a derivated item width and height properties must be specified.
 
 
 **Example**:
 ```js
+// Request original resource
 baasicMediaVaultService.stream.getBlob('<path>')
+.success(function (data) {
+    // perform success action here
+})
+.error(function (response, status, headers, config) {
+    // perform error handling here
+});
+// Request derivated resource stream
+baasicMediaVaultService.stream.getBlob({id: '<path>', width: <width>, height: <height>})
 .success(function (data) {
     // perform success action here
 })
@@ -127,12 +153,21 @@ baasicMediaVaultService.stream.getBlob('<path>')
 
 ### baasicMediaVaultService.streams.update() 
 
-Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one.
+Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one. Alternatively if a derivated item is being updated it will either create a new derivated item or replace the existing derivated item. In order to update a derivated item width and height properties must be specified.
 
 
 **Example**:
 ```js
+// Update existing original resource
 baasicMediaVaultService.streams.update('<path>', <file-stream>)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+// Update derivated resource
+baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <height>}, <file-stream>)
 .success(function (data) {
   // perform success action here
 })
@@ -161,18 +196,27 @@ baasicMediaVaultService.streams.update('<path>', <file-stream>)
 
 ### baasicMediaVaultService.batch.remove() 
 
-Returns a promise that is resolved once the remove action has been performed. This action will remove media vault stream resources from the system if successfully completed.
+Returns a promise that is resolved once the remove action has been performed. This action will remove media vault stream resources from the system if successfully completed.  Alternatively if options are specified the operation will remove all specified derived resources. By performing delete on the original all derived resources will also be removed as well.
 
 
 **Example**:
 ```js
+// Remove original resources		 
 baasicMediaVaultService.batch.remove(<mediaVaultIds>)
-  .success(function (data) {
-    // perform success action here
-  })
-  .error(function (response, status, headers, config) {
-    // perform error handling here
-  });		
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});	
+// Remove derived resources		 
+baasicMediaVaultService.batch.remove(<mediaVaultIds>, {width: <width>, height: <height>})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});	  	
 ```
 
 
@@ -184,12 +228,109 @@ Returns a promise that is resolved once the update action has been performed; th
 **Example**:
 ```js
 baasicMediaVaultService.batch.update(files)
-  .success(function (data) {
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicMediaVaultService.settings.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns media vault settings resource.
+
+
+**Example**:
+```js
+baasicMediaVaultService.settings.get()
+.success(function (data) {
     // perform success action here
-  })
-  .error(function (response, status, headers, config) {
+})
+.error(function (response, status, headers, config) {
     // perform error handling here
-  });
+});
+```
+
+
+### baasicMediaVaultService.settings.update() 
+
+Returns a promise that is resolved once the update action has been performed; this action updates the media vault settings resource.
+
+
+**Example**:
+```js
+baasicMediaVaultService.settings.update(mediaVaultSettings)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicMediaVaultService.processingProviderSettings.find() 
+
+Returns a promise that is resolved once the find action has been performed. Success response returns a list of media vault processing providers matching the given criteria.
+
+
+**Example**:
+```js
+baasicMediaVaultService.processingProviderSettings.find({
+  pageNumber : 1,
+  pageSize : 10,
+  orderBy : '<field>',
+  orderDirection : '<asc|desc>',
+  search : '<search-phrase>'
+})
+.success(function (collection) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});    
+```
+
+
+### baasicMediaVaultService.processingProviderSettings.get() 
+
+Returns a promise that is resolved once the get action has been performed. Success response returns the media vault processing provider resource.
+
+
+**Example**:
+```js
+baasicMediaVaultService.processingProviderSettings.get('<id>')
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicMediaVaultService.processingProviderSettings.update() 
+
+Returns a promise that is resolved once the update action has been performed; this action updates a media vault processing provider setting resource. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicMediaVaultRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(processingProviderSetting);
+var uri = params['model'].links('put').href;
+```
+
+
+**Example**:
+```js
+// processingProviderSettings is a resource previously fetched using get action.
+processingProviderSettings.settings.faceDetection = true;
+baasicMediaVaultService.processingProviderSettings.update(processingProviderSetting)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
 ```
 
 

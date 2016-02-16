@@ -6,6 +6,21 @@ Baasic Files Route Service provides Baasic route templates which can be expanded
 
 * * *
 
+### baasicFilesRouteService.parse() 
+
+Parses and expands URI templates based on [RFC6570](http://tools.ietf.org/html/rfc6570) specifications. For more information please visit the project [GitHub](https://github.com/Baasic/uritemplate-js) page.
+
+
+**Example**:
+```js
+baasicFilesRouteService.parse(
+	'<route>/{?embed,fields,options}'
+).expand(
+	{embed: '<embedded-resource>'}
+);
+```
+
+
 ### baasicFilesRouteService.find() 
 
 Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing files properties using the phrase or BQL (Baasic Query Language) search.- `page` - A value used to set the page number, i.e. to retrieve certain files subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the files property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
@@ -19,18 +34,18 @@ baasicFilesRouteService.find.expand({searchQuery: '<search-phrase>'});
 
 ### baasicFilesRouteService.get() 
 
-Parses get route; this route doesn't expose any properties.
+Parses get route; this route should be expanded with the Id of the file resource.
 
 
 **Example**:
 ```js
-baasicFilesRouteService.get.expand({});               
+baasicFilesRouteService.get.expand({id: '<id>'});               
 ```
 
 
 ### baasicFilesRouteService.streams.get() 
 
-Parses get route; this route should be expanded with the id or path of the desired file stream.
+Parses get route; this route should be expanded with the id or path of the desired file stream. Additional supported items are:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
 
 
 **Example**:
@@ -52,7 +67,7 @@ baasicFilesRouteService.streams.create.expand({path: '<path>'});
 
 ### baasicFilesRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the id or path of the previously saved resource.
+Parses create route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of the derivated image to update.- `height` - height of the derivated image to update.
 
 
 **Example**:
@@ -63,7 +78,7 @@ baasicFilesRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicFilesRouteService.batch.remove() 
 
-Parses remove route; this URI template does not expose any additional options.
+Parses remove route; this URI template can be exanded with the following items:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
 
 
 **Example**:
