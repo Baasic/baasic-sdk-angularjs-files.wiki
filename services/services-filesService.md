@@ -101,7 +101,7 @@ baasicFilesService.update(fileEntry)
 
 ### baasicFilesService.streams.get() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource. In order to obtain a derivated item width and height properties must be specified.
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource. In order to obtain a derived item width and height properties must be specified.
 
 
 **Example**:
@@ -114,7 +114,7 @@ baasicFilesService.stream.get({id: '<path>'})
 .error(function (response, status, headers, config) {
     // perform error handling here
 });                    
-// Request derivated resource stream                
+// Request derived resource stream                
 baasicFilesService.stream.get({id: '<path>', width: <width>, height: <height>})
 .success(function (data) {
     // perform success action here
@@ -127,7 +127,7 @@ baasicFilesService.stream.get({id: '<path>', width: <width>, height: <height>})
 
 ### baasicFilesService.streams.getBlob() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource as a blob. In order to obtain a derivated item width and height properties must be specified.
+Returns a promise that is resolved once the get action has been performed. Success response returns the file stream resource as a blob. In order to obtain a derived item width and height properties must be specified.
 
 
 **Example**:
@@ -153,7 +153,7 @@ baasicFilesService.stream.getBlob({id: '<path>', width: <width>, height: <height
 
 ### baasicFilesService.streams.update() 
 
-Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one. Alternatively if a derivated item is being updated it will either create a new derivated item or replace the existing derivated item. In order to update a derivated item width and height properties must be specified.
+Returns a promise that is resolved once the update file stream action has been performed; this action will replace the existing stream with a new one. Alternatively if a derived item is being updated it will either create a new derived item or replace the existing derived item. In order to update a derived item width and height properties must be specified.
 
 
 **Example**:
@@ -166,7 +166,7 @@ baasicFilesService.streams.update('<path>', <file-stream>)
 .error(function (response, status, headers, config) {
   // perform error handling here
 });
-// Update derivated resource 
+// Update derived resource 
 baasicFilesService.streams.update({id: '<path>', width: <width>, height: <height>}, <file-stream>)
 .success(function (data) {
   // perform success action here

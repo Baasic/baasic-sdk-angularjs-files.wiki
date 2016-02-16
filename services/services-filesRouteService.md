@@ -45,7 +45,7 @@ baasicFilesRouteService.get.expand({id: '<id>'});
 
 ### baasicFilesRouteService.streams.get() 
 
-Parses get route; this route should be expanded with the id or path of the desired file stream. Additional supported items are:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
+Parses get route; this route should be expanded with the id or path of the desired file stream. Additional supported items are:- `width` - width of the desired derived image.- `height` - height of the desired derived image.
 
 
 **Example**:
@@ -67,7 +67,7 @@ baasicFilesRouteService.streams.create.expand({path: '<path>'});
 
 ### baasicFilesRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of the derivated image to update.- `height` - height of the derivated image to update.
+Parses create route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of the derived image to update.- `height` - height of the derived image to update.
 
 
 **Example**:
@@ -78,7 +78,7 @@ baasicFilesRouteService.streams.update.expand({id: '<path>'});
 
 ### baasicFilesRouteService.batch.remove() 
 
-Parses remove route; this URI template can be exanded with the following items:- `width` - width of the desired derivated image.- `height` - height of the desired derivated image.
+Parses remove route; this URI template can be exanded with the following items:- `width` - width of the desired derived image.- `height` - height of the desired derived image.
 
 
 **Example**:
