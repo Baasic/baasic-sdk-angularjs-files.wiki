@@ -237,6 +237,23 @@ baasicFilesService.batch.update(files)
 ```
 
 
+### baasicFilesService.batch.link() 
+
+Returns a promise that is resolved once the link action has been performed; this action links other module file resources such as resources from Media Vault to Files module.
+
+
+**Example**:
+```js
+baasicFilesService.batch.link(files)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
 ### baasicFilesService.acl.get() 
 
 Returns a promise that is resolved once the get action has been performed. Success response returns a list of ACL policies established for the specified file entry resource.

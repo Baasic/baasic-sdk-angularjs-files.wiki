@@ -98,6 +98,17 @@ baasicFilesRouteService.batch.update.expand({});
 ```
 
 
+### baasicFilesRouteService.batch.link() 
+
+Parses update route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicFilesRouteService.batch.link.expand({});              
+```
+
+
 ### baasicFilesRouteService.acl.get() 
 
 Parses get acl route; this URI template should be expanded with the Id of the file entry resource.
