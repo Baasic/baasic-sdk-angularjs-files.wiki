@@ -132,7 +132,7 @@ Returns a promise that is resolved once the get action has been performed. Succe
 
 **Example**:
 ```js
-// Request the original media vault resource blob   
+// Request the original media vault blob   
 baasicMediaVaultService.stream.getBlob('<path>')
 .success(function (data) {
     // perform success action here
@@ -140,7 +140,7 @@ baasicMediaVaultService.stream.getBlob('<path>')
 .error(function (response, status, headers, config) {
     // perform error handling here
 });
-// Request derived media vault resource blob   
+// Request derived media vault blob   
 baasicMediaVaultService.stream.getBlob({id: '<path>', width: <width>, height: <height>})
 .success(function (data) {
     // perform success action here
@@ -153,12 +153,12 @@ baasicMediaVaultService.stream.getBlob({id: '<path>', width: <width>, height: <h
 
 ### baasicMediaVaultService.streams.update() 
 
-Returns a promise that is resolved once the update media vault stream action has been performed; this action will replace the existing stream with a new one. Alternatively if a derived resource is being updated it will either create a new derived resource or replace the existing one. In order to update a derived resource, format needs to be passed (For example: `width` and `height` for the image type of file resource).
+Returns a promise that is resolved once the update media vault stream action has been performed; this action will replace the existing stream with a new one. Alternatively, if a derived stream is being updated it will either create a new derived stream or replace the existing one. In order to update a derived stream, format needs to be passed (For example: `width` and `height` for the image type of media vault stream data type).
 
 
 **Example**:
 ```js
-// Update existing original resource
+// Update existing original media vault  stream
 baasicMediaVaultService.streams.update('<path>', <file-stream>)
 .success(function (data) {
   // perform success action here
@@ -166,7 +166,7 @@ baasicMediaVaultService.streams.update('<path>', <file-stream>)
 .error(function (response, status, headers, config) {
   // perform error handling here
 });
-// Update derived resource
+// Update derived media vault stream
 baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <height>}, <file-stream>)
 .success(function (data) {
   // perform success action here
@@ -179,12 +179,12 @@ baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <h
 
 ### baasicMediaVaultService.streams.create() 
 
-Returns a promise that is resolved once the create file stream action has been performed; this action will upload the specified file stream.
+Returns a promise that is resolved once the create media vault stream action has been performed; this action will upload the specified media vault stream.
 
 
 **Example**:
 ```js
-baasicMediaVaultService.streams.update('<path>', <file-stream>)
+baasicMediaVaultService.streams.update('<path>', <media-vault-stream>)
 .success(function (data) {
   // perform success action here
 })
@@ -209,7 +209,7 @@ baasicMediaVaultService.batch.remove([{ id: <media-vault-id> }])
 .error(function (response, status, headers, config) {
   // perform error handling here
 });	
-// Remove derived image resources		 
+// Remove derived media vault resources		 
 baasicMediaVaultService.batch.remove([{ id: <media-vault-id>, fileFormat: { width: <width>, height: <height> } }])
 .success(function (data) {
   // perform success action here

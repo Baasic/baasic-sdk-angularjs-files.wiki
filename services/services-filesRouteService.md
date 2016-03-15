@@ -8,7 +8,7 @@ Baasic Files Route Service provides Baasic route templates which can be expanded
 
 ### baasicFilesRouteService.find() 
 
-Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing files properties using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain file subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the file property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
+Parses find route which can be expanded with additional options. Supported items are: - `searchQuery` - A string referencing file properties using the phrase search.- `page` - A value used to set the page number, i.e. to retrieve certain file subset from the storage.- `rpp` - A value used to limit the size of result set per page.- `sort` - A string used to set the file property to sort the result collection by.- `embed` - Comma separated list of resources to be contained within the current representation.
 
 
 **Example**:
@@ -40,8 +40,8 @@ Parses get route; this route should be expanded with id or path of desired file 
 **Example**:
 ```js
 baasicFilesRouteService.streams.get.expand(
-    {id: '<path>'
-});               
+    {id: '<path>'}
+);               
 ```
 
 
