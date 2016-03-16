@@ -65,7 +65,7 @@ baasicMediaVaultService.remove(mediaVaultEntry)
 .error(function (response, status, headers, config) {
   // perform error handling here
 });
-// mediaVaultEntry is a media vault resource previously fetched using get action. The following action will remove  derived media vault resource only.		 
+// mediaVaultEntry is a media vault resource previously fetched using get action. The following action will remove derived media vault resource only.		 
 baasicMediaVaultService.remove(mediaVaultEntry, {width: <width>, height: <height>})
 .success(function (data) {
   // perform success action here
@@ -127,12 +127,12 @@ baasicMediaVaultService.stream.get({id: '<path>', width: <width>, height: <heigh
 
 ### baasicMediaVaultService.streams.getBlob() 
 
-Returns a promise that is resolved once the get action has been performed. Success response returns the media vault stream as a blob. If derived resource's format is passed, such as `width` and `height` for the image type of media vault resource, the operation will return a blob of the derived resource. Otherwise, blob of the original media vault resource will be retrieved.
+Returns a promise that is resolved once the get action has been performed. Success response returns the media vault stream as a blob. If derived resource's format is passed, such as `width` and `height` for the image type of media vault resource, the operation will return a blob of the derived media vault resource. Otherwise, blob of the original media vault resource will be retrieved. For more information on Blob objects please see [Blob Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Blob).
 
 
 **Example**:
 ```js
-// Request the original media vault blob   
+// Request the original blob   
 baasicMediaVaultService.stream.getBlob('<path>')
 .success(function (data) {
     // perform success action here
@@ -140,7 +140,7 @@ baasicMediaVaultService.stream.getBlob('<path>')
 .error(function (response, status, headers, config) {
     // perform error handling here
 });
-// Request derived media vault blob   
+// Request derived blob   
 baasicMediaVaultService.stream.getBlob({id: '<path>', width: <width>, height: <height>})
 .success(function (data) {
     // perform success action here
@@ -158,8 +158,8 @@ Returns a promise that is resolved once the update media vault stream action has
 
 **Example**:
 ```js
-// Update existing original media vault  stream
-baasicMediaVaultService.streams.update('<path>', <file-stream>)
+// Update existing original media vault stream
+baasicMediaVaultService.streams.update('<path>', <media-vault-stream>)
 .success(function (data) {
   // perform success action here
 })
@@ -167,7 +167,7 @@ baasicMediaVaultService.streams.update('<path>', <file-stream>)
   // perform error handling here
 });
 // Update derived media vault stream
-baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <height>}, <file-stream>)
+baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <height>}, <media-vault-stream>)
 .success(function (data) {
   // perform success action here
 })
@@ -179,12 +179,12 @@ baasicMediaVaultService.streams.update({id: '<path>', width: <width>, height: <h
 
 ### baasicMediaVaultService.streams.create() 
 
-Returns a promise that is resolved once the create media vault stream action has been performed; this action will upload the specified media vault stream.
+Returns a promise that is resolved once the create media vault stream action has been performed; this action will upload the specified blob. For more information on Blob objects please see [Blob Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Blob).
 
 
 **Example**:
 ```js
-baasicMediaVaultService.streams.update('<path>', <media-vault-stream>)
+baasicMediaVaultService.streams.create('<path>', <blob>)
 .success(function (data) {
   // perform success action here
 })
