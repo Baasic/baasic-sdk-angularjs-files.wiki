@@ -202,7 +202,7 @@ Returns a promise that is resolved once the remove action has been performed. Th
 **Example**:
 ```js
 // Remove original file resources                
-baasicFilesService.batch.remove([{ id: <file-id> }])
+baasicFilesService.batch.remove([{ id: '<file-id>' }])
 .success(function (data) {
   // perform success action here
 })
@@ -210,7 +210,7 @@ baasicFilesService.batch.remove([{ id: <file-id> }])
   // perform error handling here
 });		
 // Remove derived file resources  
-baasicFilesService.batch.remove([{ id: <file-id>, fileFormat: { width: <width>, height: <height> } }])
+baasicFilesService.batch.remove([{ id: '<file-id>', fileFormat: { width: <width>, height: <height> } }])
 .success(function (data) {
   // perform success action here
 })
@@ -280,7 +280,7 @@ Returns a promise that is resolved once the update acl action has been performed
 ```js
 var options = {id : '<file-id>'};
 var aclObj =  {
- actionId: '<action-id'>,
+ actionId: '<action-id>',
  roleId: '<role-id>',
  userId: '<user-id>'
 };
