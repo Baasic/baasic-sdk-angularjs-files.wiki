@@ -60,7 +60,7 @@ baasicMediaVaultRouteService.streams.create.expand(
 
 ### baasicMediaVaultRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the id or path of the previously saved media vault resource. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
+Parses update route; this route should be expanded with the id or path of the previously saved media vault resource. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
 
 
 **Example**:

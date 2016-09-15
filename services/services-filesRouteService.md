@@ -32,6 +32,17 @@ baasicFilesRouteService.get.expand(
 ```
 
 
+### baasicFilesRouteService.link() 
+
+Parses link route; this URI template does not expose any additional options.
+
+
+**Example**:
+```js
+baasicFilesRouteService.link.expand({});              
+```
+
+
 ### baasicFilesRouteService.streams.get() 
 
 Parses get route; this route should be expanded with id or path of desired file stream. Additional supported items are:- `width` - width of desired derived image.- `height` - height of desired derived image.
@@ -60,7 +71,7 @@ baasicFilesRouteService.streams.create.expand(
 
 ### baasicFilesRouteService.streams.update() 
 
-Parses create route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of derived image to update.- `height` - height of derived image to update.
+Parses update route; this route should be expanded with the id or path of the previously saved resource. Additional supported items are:- `width` - width of derived image to update.- `height` - height of derived image to update.
 
 
 **Example**:
@@ -71,14 +82,14 @@ baasicFilesRouteService.streams.update.expand(
 ```
 
 
-### baasicFilesRouteService.batch.remove() 
+### baasicFilesRouteService.batch.unlink() 
 
-Parses remove route; this URI template does not expose any additional options.
+Parses unlink route; this URI template does not expose any additional options.
 
 
 **Example**:
 ```js
-baasicFilesRouteService.batch.remove.expand({});              
+baasicFilesRouteService.batch.unlink.expand({});              
 ```
 
 

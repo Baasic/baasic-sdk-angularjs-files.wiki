@@ -48,10 +48,40 @@ baasicFilesService.get('<file-id>')
 
 ### baasicFilesService.remove() 
 
-Returns a promise that is resolved once the remove action has been performed. This action will remove one or many file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply baasicFilesRouteService route template. Here is an example of how a route can be obtained from HAL enabled objects:
+Returns a promise that is resolved once the unlink action has been performed. This action will remove one or many file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply baasicFilesRouteService route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
 var params = baasicApiService.removeParams(fileEntry);
-var uri = params['model'].links('delete').href;
+var uri = params['model'].links('unlink').href;
+```
+
+
+**Example**:
+```js
+// fileEntry is a file resource previously fetched using get action. The following action will remove the original file resource and all accompanying derived file resources.			 
+baasicFilesRouteService.remove(fileEntry)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+// fileEntry is a file resource previously fetched using get action. The following action will remove derived file resource only.		 
+baasicFilesRouteService.remove(fileEntry, {width: <width>, height: <height>})
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+```
+
+
+### baasicFilesService.unlink() 
+
+Returns a promise that is resolved once the unlink action has been performed. This action will remove one or many file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply baasicFilesRouteService route template. Here is an example of how a route can be obtained from HAL enabled objects:
+```
+var params = baasicApiService.removeParams(fileEntry);
+var uri = params['model'].links('unlink').href;
 ```
 
 
@@ -80,7 +110,7 @@ baasicFilesRouteService.remove(fileEntry, {width: <width>, height: <height>})
 
 Returns a promise that is resolved once the update file action has been performed; this action will update a file resource if successfully completed. This route uses HAL enabled objects to obtain routes and therefore it doesn't apply `baasicFilesRouteService` route template. Here is an example of how a route can be obtained from HAL enabled objects:
 ```
-var params = baasicApiService.removeParams(fileEntry);
+var params = baasicApiService.updateParams(fileEntry);
 var uri = params['model'].links('put').href;
 ```
 
@@ -90,6 +120,23 @@ var uri = params['model'].links('put').href;
 // fileEntry is a file resource previously fetched using get action.
 fileEntry.description = '<description>';
 baasicFilesService.update(fileEntry)
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});
+```
+
+
+### baasicFilesService.link() 
+
+Returns a promise that is resolved once the link action has been performed; this action links file resource from other modules into the Files module (For example: file resources from the Media Vault module can be linked directly into the Files module).
+
+
+**Example**:
+```js
+baasicFilesService.link(fileObject)
 .success(function (data) {
   // perform success action here
 })
@@ -196,7 +243,7 @@ baasicFilesService.streams.create('<path>', <blob>)
 
 ### baasicFilesService.batch.remove() 
 
-Returns a promise that is resolved once the remove action has been performed. This action will remove file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system.
+Returns a promise that is resolved once the unlink action has been performed. This action will remove file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system.
 
 
 **Example**:
@@ -211,6 +258,32 @@ baasicFilesService.batch.remove([{ id: '<file-id>' }])
 });		
 // Remove derived file resources  
 baasicFilesService.batch.remove([{ id: '<file-id>', fileFormat: { width: <width>, height: <height> } }])
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		  
+```
+
+
+### baasicFilesService.batch.unlink() 
+
+Returns a promise that is resolved once the unlink action has been performed. This action will remove file resources from the system if successfully completed. If derived resource's format is passed, such as `width` and `height` for the image type of file resource, the operation will remove just derived resource. Otherwise, specified file and all its accompanying derived resources will be removed from the system.
+
+
+**Example**:
+```js
+// Remove original file resources                
+baasicFilesService.batch.unlink([{ id: '<file-id>' }])
+.success(function (data) {
+  // perform success action here
+})
+.error(function (response, status, headers, config) {
+  // perform error handling here
+});		
+// Remove derived file resources  
+baasicFilesService.batch.unlink([{ id: '<file-id>', fileFormat: { width: <width>, height: <height> } }])
 .success(function (data) {
   // perform success action here
 })
